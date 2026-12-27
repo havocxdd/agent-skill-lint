@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 196" width="1100" height="196" role="img" aria-label="agent-skill-lint terminal transcript">
+<rect width="100%" height="100%" rx="20" fill="#111827"/>
+<rect x="12" y="12" width="1076" height="172" rx="13" fill="#0b1220"/>
+<circle cx="36" cy="36" r="6" fill="#fb7185"/><circle cx="56" cy="36" r="6" fill="#fbbf24"/><circle cx="76" cy="36" r="6" fill="#4ade80"/>
+<text x="102" y="41" fill="#94a3b8" font-family="sans-serif" font-size="15">agent-skill-lint — terminal transcript</text>
+<path d="M12 56H1088" stroke="#253247"/>
+<text x="32" y="82" fill="#86efac" font-family="ui-monospace, monospace" font-size="16" xml:space="preserve">$ agent-skill-lint examples --strict</text>
+<text x="32" y="104" fill="#e5e7eb" font-family="ui-monospace, monospace" font-size="16" xml:space="preserve"></text>
+<text x="32" y="126" fill="#e5e7eb" font-family="ui-monospace, monospace" font-size="16" xml:space="preserve">1 skill(s), 0 error(s), 0 warning(s)</text>
+<text x="32" y="171" fill="#94a3b8" font-family="sans-serif" font-size="14">Real validation of the included synthetic skill.</text></svg>
