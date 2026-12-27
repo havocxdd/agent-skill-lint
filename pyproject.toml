@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-skill-lint"
+version = "0.1.0"
+description = "Static validation and CI checks for Agent Skills."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["PyYAML>=6.0,<7"]
+keywords = ["agent-skills", "skill-md", "claude-code", "codex", "lint", "developer-tools"]
+classifiers = ["Development Status :: 3 - Alpha", "Environment :: Console", "Programming Language :: Python :: 3"]
+
+[project.scripts]
+agent-skill-lint = "agent_skill_lint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
