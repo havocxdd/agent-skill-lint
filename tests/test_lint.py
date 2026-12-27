@@ -14,6 +14,13 @@ class LintTests(unittest.TestCase):
         return {f.code for f in lint_file(self.file)[0]}
     def valid(self,body="Instructions"):
         return "---\nname: test-skill\ndescription: Use for testing.\n---\n"+body
+    def test_reference_definitions(self):
+        (self.skill / "local file.md").touch()
+        body = ('[guide][doc]\n[doc]: <local file.md> "title"\n'
+                '[site]: https://example.org/path\n~~~md\n[example]: missing.md\n~~~')
+        self.assertEqual(self.check(self.valid(body)), set())
+        self.assertIn("broken-link", self.check(self.valid(body + "\n  [other]: missing.md")))
+
     def test_valid(self): self.assertEqual(self.check(self.valid()),set())
     def test_missing_frontmatter(self): self.assertIn("frontmatter",self.check("text"))
     def test_bad_name(self): self.assertIn("name",self.check(self.valid().replace("test-skill","Bad--Name")))
