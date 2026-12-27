@@ -12,6 +12,7 @@ import yaml
 
 MAX_BYTES = 256 * 1024
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+REFERENCE = re.compile(r"^ {0,3}\[[^\]\n]+\]:[ \t]*(?:<([^>\n]+)>|([^\s<>]+))")
 LINK = re.compile(r"!?(?:\[[^\]\n]*\])\(\s*(?:<([^>\n]+)>|([^\s)]+))[^)\n]*\)")
 KNOWN = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 
@@ -96,7 +97,8 @@ def lint_file(file: Path) -> tuple[list[Finding], str | None]:
             elif token.startswith(fenced): fenced=None
             continue
         if fenced: continue
-        for match in LINK.finditer(line):
+        definition = REFERENCE.match(line)
+        for match in ([definition] if definition else LINK.finditer(line)):
             target=match.group(1) or match.group(2)
             try: url=urlsplit(target)
             except ValueError: continue

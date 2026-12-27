@@ -80,3 +80,8 @@ Run `python -m pip install -e .` and `python -m unittest discover -s tests -v`. 
 - [local-markdown-search](https://github.com/havocxdd/local-markdown-search)
 
 [Find a beginner-friendly contribution](https://github.com/havocxdd/agent-skill-lint/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) or share a real reproducible use case.
+
+Single-line Markdown reference definitions such as `[guide]: docs/start.md` and
+`[file]: <local file.md>` use the same relative-path checks as inline links.
+The linter checks definitions even if unused. It skips fenced examples and
+remote URLs and does not resolve multiline definitions or undefined labels.
